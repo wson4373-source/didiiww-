@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Diidiiiww</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6e6;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow: hidden; /* Menyembunyikan scrollbar untuk efek animasi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        
+        /* Desain Halaman Pertama */
+        #page1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Animasi Tombol Love */
+        .btn-love {
+            font-size: 80px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .btn-love:hover {
+            transform: scale(1.2);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Desain Halaman Kedua */
+        #page2 {
+            display: none; /* Disembunyikan sebelum tombol diklik */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+        }
+
+        /* Animasi Love Berterbangan */
+        .heart-fly {
+            position: absolute;
+            bottom: -20px;
+            font-size: 24px;
+            color: red;
+            animation: flyUp 4s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1">
+        <p style="color: #ff4d4d; font-size: 20px; font-weight: bold; margin-bottom: 20px;">
+            Ada sesuatu buat kamu... Coba klik tombol di bawah ini ya!
+        </p>
+        <button class="btn-love" onclick="startSurprise()">❤️</button>
+    </div>
+
+    <div id="page2">
+        <div class="message">
+            goodd nightt diidiiiww, manusiaa istimewa akuu, kebahagiaan akuu hehe, selamatt istirahatt yaa kaloo hari burukk atauu kurangg bagus tidaa papaa, semoga besok jadi have a nice day buat kamu. kalau kamu bener bener cape sama hari ini istirahat aja yaa udaa malem jugaa ga baik begadang nanti mata nya kayak pandaaa tau emanggg mauu mataaa nya jadi kayaa pandaa?? ditambah sekarang kamuu lagii haid. semangat teruss yaa diidiiiww, malamm inii, i just wanna say thank u for everything, jujur bingung mau bilang maaciiww nyaa gimana dan sebanyak apa lagi kalimat yang harus aku keluarinnn buat kamu. I hope ur days always good but when u have a bad day tell me okeeyy?? my pleasure. akuu bakall selaluu adaa koo buatt kamuu. maaff yaa belumm bisa jadi yang terbaik. don't leave me n stay with me okei?? tolong yaa jangan pergii dari aku yaa? kamu rumah aku, kaloo tidaa adaa kamu aku harus pulang ke siapa?, kamu segalanya, you are my world aku takut bangettt kamuu tiba tiba deket sama yangg lainn dan pergi dari akuu. aku bener bener takutt buatt kehilangan kamu. i know people come n go itu adaa, nyata, tapii bolee ga si selama akuu samaa kamu masii bisa bertahan aku masii mauuu ngabisin waktuu sama kamuu. lovv uu💛💛💛
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk mengganti halaman dan memulai animasi
+        function startSurprise() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'flex';
+            
+            // Munculkan hati pertama kali
+            createHearts();
+            // Lakukan perulangan untuk memunculkan hati setiap 300 milidetik
+            setInterval(createHearts, 300);
+        }
+
+        // Fungsi untuk membuat elemen hati berterbangan
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fly');
+            
+            // Mengatur hati secara acak (merah atau kuning sesuai pesanmu)
+            const colors = ['❤️', '💛', '💖', '✨'];
+            heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Posisi horizontal acak
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Durasi terbang acak agar terlihat natural (antara 3 sampai 6 detik)
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; 
+            
+            document.body.appendChild(heart);
+            
+            // Menghapus elemen hati setelah selesai terbang agar tidak memberatkan browser
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
